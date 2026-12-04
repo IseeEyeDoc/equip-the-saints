@@ -120,10 +120,12 @@ body.coachside #bottom{padding-right:calc(var(--cw) + 12px)}
 .say{font-family:var(--serif);font-style:italic;color:#fff}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:.5em 0 .2em}
 .silence{font-family:var(--serif);font-size:1.5em;text-align:center;color:var(--gold);border:2px solid var(--gold);border-radius:14px;padding:.35em .4em;margin:.3em 0 .7em;letter-spacing:.03em;line-height:1.15}
+.onscreen{display:none}
+@media (max-width:900px) and (orientation:portrait),(max-width:600px){.onscreen{display:block;margin:0 0 .7em;padding:.45em .7em;border-radius:10px;background:rgba(255,255,255,.06);color:var(--soft);font-size:.86em;line-height:1.35}.onscreen b{color:#fff;font-family:var(--serif);font-weight:400}}
 .next{margin-top:1.1em;padding-top:.7em;border-top:1px solid var(--line);color:var(--soft);font-size:.9em}
 .next b{color:var(--gold);font-weight:600}
 @media (max-width:900px) and (orientation:portrait),(max-width:600px){
- .coach{position:fixed;left:0;right:0;bottom:var(--bb);width:auto;max-height:min(58dvh,520px);border-left:0;border-top:2px solid var(--gold);border-radius:20px 20px 0 0;z-index:20;box-shadow:0 -14px 44px rgba(0,0,0,.5);padding:10px 18px 18px;font-size:calc((18px) * var(--ts))}
+ .coach{position:fixed;left:0;right:0;bottom:var(--bb);top:var(--kt,40vh);width:auto;max-height:none;border-left:0;border-top:2px solid var(--gold);border-radius:20px 20px 0 0;z-index:20;box-shadow:0 -14px 44px rgba(0,0,0,.5);padding:10px 18px 18px;font-size:calc((18px) * var(--ts))}
  .chead{position:sticky;top:-10px;background:var(--navy3);padding:6px 0;margin-top:-6px}}
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;background:rgba(5,14,24,.86);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
@@ -555,7 +557,7 @@ function render(){acts=[];closeModal();closeCallout();topEl.classList.toggle("co
  stage.scrollTop=0;const sc=stage.querySelector(".lesson,.contents,.cover");if(sc)sc.scrollTop=0;
  layout()}
 function layout(){document.body.classList.toggle("coachside",!!document.querySelector(".study.coach-on")&&!sheet());
- const R=document.documentElement.style;R.setProperty("--th",topEl.offsetHeight+"px");R.setProperty("--bb",bottom.offsetHeight+"px");
+ const R=document.documentElement.style;R.setProperty("--th",topEl.offsetHeight+"px");{const k=document.querySelector(".face .kicker");R.setProperty("--kt",(k?Math.round(k.getBoundingClientRect().bottom+8):topEl.offsetHeight+8)+"px")}R.setProperty("--bb",bottom.offsetHeight+"px");
  requestAnimationFrame(()=>{fitAll();fitCols();fitCoach();const h=document.querySelector(".face .help");if(h)h.scrollIntoView({block:"nearest"})})}
 function fitCoach(){const c=document.querySelector(".study.coach-on .coach");if(!c)return;c.style.fontSize="";
  if(!document.body.classList.contains("coachside")||c.scrollHeight<=c.clientHeight+1)return;
@@ -597,7 +599,7 @@ function vStudy(){
 function mainView(live){
  const i=st.i,sc=SC[i],p=phaseOf(i),practice=st.mode==="practice";
  const kicker=`<p class="kicker">${practice?"Practice · ":""}${p[0]} · ${i-p[1]+1} of ${p[2]-p[1]}</p>`;
- let act="",face=kicker,notes={cue:sc.cue,items:sc.notes||[],tools:"",top:""};
+ let act="",face=kicker,notes={cue:sc.cue,items:sc.notes||[],tools:"",top:"",onscreen:sc.t||sc.ref};
  if(sc.k==="q"||sc.k==="c"){
   face+=`<div class="fitwrap"><h1 class="q">${sc.t}</h1></div>`;
   if(!live)face+=`<p class="soft">Take whatever time you need.</p>`;
@@ -653,11 +655,12 @@ function subView(live){
   nav=btn("‹ Back to the question",back)+"<!--G-->"+btn("Review a verse",()=>go({sub:"questions",coach:sheet()?false:st.coach}))+btn("Finish",finish,"primary");
  }
  if(practice)face=face.replace('<div class="endwrap">','<div class="endwrap"><p class="kicker">Practice</p>');
+ {const m=face.match(/<h1>([^<]*)<\/h1>/);if(m)notes.onscreen=m[1]}
  return {face,notes,nav}}
 function coachHTML(n){
  const items=(n.items||[]).map(([h,b])=>`<h4>${h}</h4><div>${refify(b.startsWith("<")?b:"<p>"+b+"</p>")}</div>`).join("");
  return `<aside class="coach" aria-label="Guide notes"><div class="chead"><span>Guide notes — for you</span><button class="x" aria-label="Close guide" data-a="${A(()=>{st.coach=false;render()})}">×</button></div>
- ${n.top||""}${n.cue?`<p class="cue">${n.cue}</p>`:""}${n.tools?`<div class="tools">${n.tools}</div>`:""}${items}${n.next?`<p class="next">Next: <b>${refify(n.next)}</b></p>`:""}</aside>`}
+ ${n.onscreen?`<p class="onscreen">On their screen: <b>${n.onscreen}</b></p>`:""}${n.top||""}${n.cue?`<p class="cue">${n.cue}</p>`:""}${n.tools?`<div class="tools">${n.tools}</div>`:""}${items}${n.next?`<p class="next">Next: <b>${refify(n.next)}</b></p>`:""}</aside>`}
 
 /* ---------- callout (tap a cyan reference) ---------- */
 function callout(k){closeCallout();const d=document.createElement("div");d.className="callout";d.id="callout";d.setAttribute("role","dialog");d.setAttribute("aria-label",k);
