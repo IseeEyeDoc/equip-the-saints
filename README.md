@@ -10,7 +10,7 @@ It is based on the booklet *Equipping the Saints for the Work of Ministry* by Cl
 
 ## Open the app
 
-**[Open Let the Bible Speak](https://IseeEyeDoc.github.io/equip-the-saints/)**
+**[Open Let the Bible Speak](https://iseeeyedoc.github.io/equip-the-saints/)**
 
 On an iPhone, open the link in Safari, tap the **Share** button, then **Add to Home Screen**. On Android, open it in Chrome and choose **Add to Home screen** or **Install app**. After you open it once with an internet connection, it works offline: on an airplane, a cruise ship, or anywhere without service.
 
