@@ -1,0 +1,16 @@
+{
+  "name": "Newness of Life",
+  "short_name": "Newness of Life",
+  "description": "Equipping the Saints, Volume 2: a self-paced Bible course for new Christians.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#132a40",
+  "theme_color": "#132a40",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
